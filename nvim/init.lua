@@ -117,8 +117,8 @@ vim.keymap.set('n', ':',
 -- use keyboard  ex i = Ins , x = del..
 
 
--- active for test 
--- vim.keymap.del('n', ':')   -- ON
+-- active for test
+-- pcall(vim.keymap.del, 'n', ':')   -- ON (sans erreur si le mapping n'existe pas)
 
 
 
@@ -151,11 +151,11 @@ vim.keymap.set({'n','i','v'}, '<C-H>', '<Esc>')  -- `OFF`
 vim.keymap.set({'n','i','v'}, '<C-I>', '<Esc>')  -- `OFF`
 vim.keymap.set({'n','i','v'}, '<C-J>', '<Esc>')  -- `OFF`
 vim.keymap.set({'n','i','v'}, '<C-K>', '<Esc>')  -- `OFF`
-vim.keymap.set({'n','i','v'}, '<C-L>', '<Esc>')  -- `OFF`
+--vim.keymap.set({'n','i','v'}, '<C-L>', '<Esc>')  -- `OFF`
 vim.keymap.set({'n','i','v'}, '<C-M>', '<Esc>')  -- `OFF`
 vim.keymap.set({'n','i','v'}, '<C-N>', '<Esc>')  -- `OFF`
 --vim.keymap.set({'n','i','v'}, '<C-O>', '<Esc>')  -- `OFF`
-vim.keymap.set({'n','i','v'}, '<C-P>', '<Esc>')  -- `OFF`
+--vim.keymap.set({'n','i','v'}, '<C-P>', '<Esc>')  -- `OFF`
 vim.keymap.set({'n','i','v'}, '<C-Q>', '<Esc>')  -- `OFF`
 vim.keymap.set({'n','i','v'}, '<C-R>', '<Esc>')  -- `OFF`
 vim.keymap.set({'n','i','v'}, '<C-S>', '<Esc>')  -- `OFF`
@@ -163,7 +163,7 @@ vim.keymap.set({'n','i','v'}, '<C-T>', '<Esc>')  -- `OFF`
 vim.keymap.set({'n','i','v'}, '<C-U>', '<Esc>')  -- `OFF`
 vim.keymap.set({'n','i','v'}, '<C-V>', '<Esc>')  -- `OFF`
 vim.keymap.set({'n','i','v'}, '<C-W>', '<Esc>')  -- `OFF`
---vim.keymap.set({'n','i','v'}, '<C-X>', '<Esc>')  -- `OFF`
+vim.keymap.set({'n','i','v'}, '<C-X>', '<Esc>')  -- `OFF`
 vim.keymap.set({'n','i','v'}, '<C-Y>', '<Esc>')  -- `OFF`
 vim.keymap.set({'n','i','v'}, '<C-Z>', '<Esc>')  -- `OFF`
 
@@ -443,11 +443,11 @@ vim.api.nvim_create_autocmd({"BufNewFile", "BufRead"}, {
   end,
 })
 
-local original_level = function(msg, level) end
--- 1. Fonction pour filtrer les notifications
+local original_notify = vim.notify
 vim.notify = function(msg, level)
+  if type(msg) == "table" then msg = vim.inspect(msg) end  -- Convertit les tables
   if level == vim.log.levels.ERROR and not msg:find("desugared expr") then
-    original_level(msg, level)  -- Affiche seulement les VRAIES erreurs
+    original_notify(msg, level)
   end
 end
 
@@ -1358,7 +1358,7 @@ end, { desc = "Aller à la ligne" })
 -- CLEAR
 -- Purge TOTALE : buffers SAUF le buffer actuel, historique, presse-papiers, ET le buffer #
 -- Version avec vérification explicite du buffer #
-vim.keymap.set({'n', 'i', 'v'}, '<C-l>', function()
+vim.keymap.set({'n', 'i', 'v'}, '<C-p>', function()
 
 
   local current_buf = vim.api.nvim_get_current_buf()

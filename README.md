@@ -36,7 +36,7 @@ Because I can't spend all my time configuring an editor... 2 month Because I can
 |✅ | Read-only / modifiable          | F9 read_only/modifiable |Standard et rapide           |            |                          |
 |✅ | Intégrité du projet             | F12 (cargo build check) |Vérification en un clic      |dialog      |                          |
 |✅ | Tabulations libres              | noexpandtab             |tabstop=4                    |            |Respect de vos préférences|
-|✅ | Gestion des buffers             | C-l Purge via raccourcis|Nettoyage facile             |            |                          |
+|✅ | Gestion des buffers             | C-p Purge via raccourcis|Nettoyage facile             |            |                          |
 |✅ | Explorateur                     | C-e fzf                 |                             |            |Navigation fluide         |
 |✅ | Explorateur                     | C-f fzf                 |                             |            |Navigation fluide         |
 |✅ | Explorateur                     | A-W fzf                 |new vertical                 |            |Navigation fluide         |
@@ -75,7 +75,7 @@ a few gems that gave me a few gray hairs
   
 the name of your source is displayed in the window title     
   
-"C-l"Purge all buffers except the current “active source” buffer.  
+"C-p"Purge all buffers except the current “active source” buffer.  
   
 “C-e” directly accesses the explorer via “fzf plugin” and closes buffers without saving them.      
   
@@ -193,9 +193,19 @@ At the same time, I fixed some issues that had arisen due to the change in termi
 
 <BR/>
 <BR/>
-**2026-010_28 19:54** add F4 control-clipy.
+**2026-10-28 19:54** add F4 control-clipy.
 <BR/>
 <BR/>
+
+
+<BR/>
+<BR/>
+**2026-12-10 12:07** Neovim 0.13 : purge déplacée de <C-l> vers <C-p> (libère CTRL-L pour le multicursor natif)  Changing Ctrl-L to Ctrl-P for compatibility—I've turned the Z key off; it's up to you to turn it back on, but Q and Ctrl-L work (P.S. I'm not a fan of multi-cursor mode, even though I see the value in it, because writing code isn't the same as typing an email).
+  
+
+<BR/>
+<BR/>
+
 
 
 <BR/>
