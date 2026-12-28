@@ -72,7 +72,7 @@ vim.fn.mkdir(tempdir, "p")  -- Crée le dossier s'il n'existe pas
 
 -- Désactive toutes les touches de fonction SAUF F2 F3 F4 F5 F7 F9 et F12
 for i = 1, 12 do
-  if i ~= 2 and i ~= 3 and i ~= 4 and i ~= 5 and i ~= 7 and  i ~= 9 and i ~= 12 then  -- Garde F2, F5 et F12
+  if i ~= 2 and i ~= 3 and i ~= 4 and i ~= 5  and i ~= 7  and i ~= 9 and i ~= 12 then  
     vim.keymap.set({'n', 'i', 'v'}, '<F' .. i .. '>', '<Nop>')
   end
   
@@ -216,7 +216,7 @@ local function setup_colors()
     highlight Cursor guifg=NONE ctermfg=NONE guibg=NONE ctermbg=NONE gui=reverse cterm=reverse
     set guicursor=n-v-c:block-blinkon300-blinkoff300
     set guicursor+=i-ci-ve:block-blinkon300-blinkoff300
-    set guicursor+=r-cr:hor20,o:hor20
+    set guicursor+=r-cr:block-blinkon300-blinkoff300
     highlight statusline guibg=#000000 guifg=#ff0000 cterm=NONE
     highlight DiagnosticError guifg=#ff0000 guibg=NONE ctermfg=196 ctermbg=NONE gui=bold
     highlight DiagnosticWarn guifg=#ffaf00 guibg=NONE ctermfg=214 ctermbg=NONE gui=bold
@@ -362,6 +362,7 @@ vim.keymap.set({'n', 'v'}, '<C-d>', '"_d', { noremap = true, desc = "Delete sele
 Statusline = {}
 
 
+
 -- Définis la barre de statut 
 function Statusline.active()
 
@@ -372,16 +373,15 @@ function Statusline.active()
     -- Calcul du padding pour atteindre max_width (120) :
     local padding = string.rep(" ", max_width - #filename - #position - #smode - #modified -30)
 -- change color for insert
-    vim.schedule(function()
-        vim.cmd([[highlight CursorLine guibg=#262626 ctermbg=235 guifg=NONE ctermfg=NONE]])
-    end)
-
-		if (smode == "i")  then 
-				vim.schedule(function()
-				    vim.cmd([[highlight CursorLine guibg=#00005f ctermbg=17 guifg=NONE ctermfg=NONE]])
-				end)
-		end
-
+	vim.schedule(function()
+		    if smode == "i" then
+		        vim.cmd([[highlight CursorLine guibg=#00005f ctermbg=17 guifg=NONE ctermfg=NONE]])
+		    elseif smode == "R" then
+		        vim.cmd([[highlight CursorLine guibg=#008000 ctermbg=2 guifg=NONE ctermfg=NONE]])
+		    else
+		        vim.cmd([[highlight CursorLine guibg=#262626 ctermbg=235 guifg=NONE ctermfg=NONE]])
+		    end
+		end)
     return string.format("[%s]%s position:%s    :mode:%s    modifier:%s ", filename, padding, position, smode, modified)
 end
 
@@ -996,15 +996,6 @@ _G.update_eol = function()
   
 end
 
--- Active les `¶` automatiquement
-vim.cmd([[
-  autocmd BufEnter,TextChanged,InsertLeave * lua _G.update_eol()
-]]
-)
--- Désactive les `¶` en mode insertion
-vim.cmd([[
-  autocmd InsertEnter * lua vim.api.nvim_buf_clear_namespace(0, vim.g.EOL_NS, 0, -1)
-]])
 
 
 
@@ -1454,11 +1445,10 @@ end, { desc = "Sauvegarder", silent = true })
 -- les plugins   lspconfig et  FZF sont traité én amont
 --______________________________________________________________
 
-vim.cmd('packadd nvim-comment')
+-- Commentaire natif Neovim (opérateur gc)
+vim.keymap.set('n', '<C-t>', 'gcc', { desc = "Commenter la ligne" })
+vim.keymap.set('v', '<C-t>', 'gc', { desc = "Commenter le bloc" })
 
-require('nvim_comment').setup()
--- Mapping pour commenter un bloc en mode visuel
-vim.keymap.set({'n','v'}, '<C-t>', ':CommentToggle<CR>', { desc = "Commenter le bloc" })
 
 -- Mapping tabulation
 local ibl = require("ibl")

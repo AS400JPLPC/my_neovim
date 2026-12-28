@@ -34,18 +34,6 @@ else
     echo "⚠️ Fichier $ORIGINE_DIR/ibl.tar.gz introuvable."
 fi
 
-if [ -f "$ORIGINE_DIR/nvim-comment.tar.gz" ]; then
-    tar -xzf "$ORIGINE_DIR/nvim-comment.tar.gz" -C "$PLUGINS_DIR"
-else
-    echo "⚠️ Fichier $ORIGINE_DIR/nvim-comment.tar.gz introuvable."
-fi
-
-if [ -f "$ORIGINE_DIR/nvim-lspconfig.tar.gz" ]; then
-    tar -xzf "$ORIGINE_DIR/nvim-lspconfig.tar.gz" -C "$PLUGINS_DIR"
-else
-    echo "⚠️ Fichier $ORIGINE_DIR/nvim-lspconfig.tar.gz introuvable."
-fi
-
 
 if [ -f "$ORIGINE_DIR/fzf-lua.tar.gz" ]; then
     tar -xzf "$ORIGINE_DIR/fzf-lua.tar.gz" -C "$PLUGINS_DIR"
@@ -79,19 +67,6 @@ else
     echo "⚠️ Dossier ibl introuvable."
 fi
 
-if [ -d "$PLUGINS_DIR/nvim-comment" ]; then
-    cp -r "$PLUGINS_DIR/nvim-comment" "$NVIM_PLUGINS_DIR/"
-else
-    echo "⚠️ Dossier nvim-comment introuvable."
-fi
-
-
-if [ -d "$PLUGINS_DIR/nvim-lspconfig" ]; then
-    cp -r "$PLUGINS_DIR/nvim-lspconfig" "$NVIM_PLUGINS_DIR/"
-else
-    echo "⚠️ Dossier nvim-lspconfig introuvable."
-fi
-
 
 if [ -d "$PLUGINS_DIR/fzf-lua" ]; then
     cp -r "$PLUGINS_DIR/fzf-lua" "$NVIM_PLUGINS_DIR/"
@@ -108,6 +83,7 @@ fi
 cp ~/GIT/my_neovim/nvim/init.lua   ~/.config/nvim/
 cp ~/GIT/my_neovim/nvim/nvim_sav.sh  ~/.config/nvim/
 cp ~/GIT/my_neovim/nvim/get_plugins.sh  ~/.config/nvim/
+cp ~/GIT/my_neovim/nvim/update_plugins.sh  ~/.config/nvim/
 cp ~/GIT/my_neovim/nvim/nvim_insatll.sh  ~/.config/nvim/
 cp ~/GIT/my_neovim/nvim/Neovim.png  ~/.config/nvim/
 cp ~/GIT/my_neovim/nvim/Tree.png  ~/.config/nvim/

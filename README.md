@@ -205,6 +205,12 @@ At the same time, I fixed some issues that had arisen due to the change in termi
 
 <BR/>
 <BR/>
+**2026-12-28 22:22** Removed the nvim-comment plugin; the feature is now included in Neovim, and the commands are the same.<BR/>
+Removed nvim-lspconfig.tar.gz because it is built into Neovim by default.<BR/>
+Added syntax highlighting during replacement; the display is now clearer.<BR/>
+  
+<BR/>
+<BR/>
 
 
 
@@ -267,8 +273,6 @@ I wanted to have very few dependencies in my configuration, which is why I downl
 
 [lukas-reineke/indent-blankline.nvim](https://github.com/lukas-reineke/indent-blankline.nvim) 
 
-
-[terrortylor/nvim-comment](https://github.com/terrortylor/nvim-comment)
 
 
 [neovim/nvim-lspconfig](https://github.com/neovim/nvim-lspconfig)
