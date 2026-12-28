@@ -446,7 +446,9 @@ vim.api.nvim_create_autocmd({"BufNewFile", "BufRead"}, {
 local original_notify = vim.notify
 vim.notify = function(msg, level)
   if type(msg) == "table" then msg = vim.inspect(msg) end  -- Convertit les tables
-  if level == vim.log.levels.ERROR and not msg:find("desugared expr") then
+  if level == vim.log.levels.ERROR
+    and not msg:find("desugared expr")
+    and not msg:find("file watcher failed") then          -- ← NOUVEAU
     original_notify(msg, level)
   end
 end
@@ -534,6 +536,9 @@ capabilities.textDocument.completion.completionItem = {
 capabilities.workspace = {
   didChangeWatchedFiles = { dynamicRegistration = true },
 }
+
+
+
 
 vim.lsp.config('rust_analyzer', {
     on_attach = on_attach,

@@ -212,6 +212,13 @@ Added syntax highlighting during replacement; the display is now clearer.<BR/>
 <BR/>
 <BR/>
 
+<BR/>
+<BR/>
+**2026-12-28 22:50** Suppressing unwanted messages at startup,vim.notify = function(msg, level).<BR/>
+q  
+<BR/>
+<BR/>
+
 
 
 <BR/>
